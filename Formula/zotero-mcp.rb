@@ -25,7 +25,6 @@ class ZoteroMcp < Formula
 
   def install
     bin.install "zotero-mcp"
-    generate_completions_from_executable(bin/"zotero-mcp", shell_parameter_format: :clap)
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
