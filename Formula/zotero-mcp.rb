@@ -1,7 +1,6 @@
 class ZoteroMcp < Formula
   desc "MCP server and RAG indexing pipeline for Zotero"
   homepage "https://github.com/kunzaatko/zotero-mcp"
-  version "0.1.0"
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/kunzaatko/zotero-mcp/releases/download/v0.1.0/zotero-mcp-aarch64-apple-darwin.tar.xz"
@@ -54,6 +53,7 @@ class ZoteroMcp < Formula
   def install
     if OS.mac? && Hardware::CPU.arm?
       bin.install "zotero-mcp"
+      generate_completions_from_executable(bin/"zotero-mcp", shell_parameter_format: :clap)
     end
     if OS.mac? && Hardware::CPU.intel?
       bin.install "zotero-mcp"
