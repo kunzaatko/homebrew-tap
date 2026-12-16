@@ -6,12 +6,12 @@
   library's PDFs (<https://github.com/kunzaatko/laboro>). Formerly `zotero-mcp`;
   existing installs are migrated by `brew upgrade`.
 
-## Private release downloads
+## Release downloads
 
-The `laboro` repository is private, so `laboro` downloads its release
-assets through the GitHub API using
+`laboro` downloads its release assets through the GitHub API using
 [`lib/github_private_release_download_strategy.rb`](lib/github_private_release_download_strategy.rb).
-Make GitHub credentials with read access to the repository available:
+No credentials are needed while the repository is public. If it is
+private, make GitHub credentials with read access to it available:
 
 - set `HOMEBREW_GITHUB_API_TOKEN` to a fine-grained token with
   `Contents: Read-only` access to the repository (or a classic token with
@@ -19,8 +19,8 @@ Make GitHub credentials with read access to the repository available:
 - authenticate the `gh` CLI (`gh auth login`), or
 - store a token as the github.com password in the macOS keychain.
 
-Homebrew resolves credentials in that order; the token is only ever sent
-to `api.github.com`.
+Homebrew resolves credentials in that order, and a token is only ever
+sent to `api.github.com`.
 
 ## How do I install these formulae?
 
