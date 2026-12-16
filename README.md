@@ -1,5 +1,11 @@
 # Kunzaatko Tap
 
+## Formulae
+
+- `laboro`: Zotero research workflows over MCP, with a semantic index of your
+  library's PDFs (<https://github.com/kunzaatko/laboro>). Formerly `zotero-mcp`;
+  existing installs are migrated by `brew upgrade`.
+
 ## How do I install these formulae?
 
 `brew install kunzaatko/tap/<formula>`
