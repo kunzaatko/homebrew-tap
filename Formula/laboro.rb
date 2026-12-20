@@ -1,31 +1,71 @@
 class Laboro < Formula
   desc "Zotero research workflows over MCP, with a semantic index of your library's PDFs"
   homepage "https://github.com/kunzaatko/laboro"
+  version "0.13.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.0/laboro-aarch64-apple-darwin.tar.xz"
-      sha256 "5988ee1ff5dc2abab9984605bfbdfc26f8deab1bc41a90b7588b0e9b73a9397d"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.1/laboro-aarch64-apple-darwin.tar.xz"
+      sha256 "912d79028b427d38bb5f1e6e67176dc01e260ae8ab8fdc82dd7149666e03a15b"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.0/laboro-x86_64-apple-darwin.tar.xz"
-      sha256 "7be7b0261ea9122d6def4350cd1e69892211840f2f2fd9f9b8464ed3b5efbb4d"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.1/laboro-x86_64-apple-darwin.tar.xz"
+      sha256 "9a4942e402c76df7184ae66037be8774464622878e2a6f9cd69ff4e7c852e798"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.0/laboro-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "ae0a8188adb02e4c6211aeb5eb96a75ac2c56958e568d45c4b3de1f12b80741e"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.1/laboro-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "ac02b5b657a5e5fbc6d69b16dd1d7f5ad87c2f7bc2529549e9a061ec21c49e1c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.0/laboro-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "8ad59170c4efae6cdedb28c65df354a67dbb61d6fccb24b780075c77392325dd"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.13.1/laboro-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "aa70fee17b8098fcbacb92e1f8d957991b1583c4a4313e4fc9aae44d6c9a8727"
     end
   end
   license "MIT"
 
+  BINARY_ALIASES = {
+    "aarch64-apple-darwin":               {},
+    "aarch64-unknown-linux-gnu":          {},
+    "aarch64-unknown-linux-musl-dynamic": {},
+    "aarch64-unknown-linux-musl-static":  {},
+    "x86_64-apple-darwin":                {},
+    "x86_64-pc-windows-gnu":              {},
+    "x86_64-unknown-linux-gnu":           {},
+    "x86_64-unknown-linux-musl-dynamic":  {},
+    "x86_64-unknown-linux-musl-static":   {},
+  }.freeze
+
+  def target_triple
+    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
+    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"
+
+    "#{cpu}-#{os}"
+  end
+
+  def install_binary_aliases!
+    BINARY_ALIASES[target_triple.to_sym].each do |source, dests|
+      dests.each do |dest|
+        bin.install_symlink bin/source.to_s => dest
+      end
+    end
+  end
+
   def install
-    bin.install "laboro"
-    generate_completions_from_executable(bin/"laboro", shell_parameter_format: :clap)
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "laboro"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "laboro"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "laboro"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "laboro"
+    end
+
+    install_binary_aliases!
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
@@ -34,9 +74,5 @@ class Laboro < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
-  end
-
-  test do
-    system bin/"laboro", "--help"
   end
 end
