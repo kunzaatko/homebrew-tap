@@ -3,22 +3,22 @@ class Laboro < Formula
   homepage "https://github.com/kunzaatko/laboro"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.24.2/laboro-aarch64-apple-darwin.tar.xz"
-      sha256 "579f21ffa8131ddb8db47d944c9319c016db93d8e09d75c340d5425a555ada5d"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.25.0/laboro-aarch64-apple-darwin.tar.xz"
+      sha256 "cc5cd134a8b5a5122b61d78779078b07c35d22a3c73db51453f47e829bb7262d"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.24.2/laboro-x86_64-apple-darwin.tar.xz"
-      sha256 "98ecd3b88623910c4c909c18e13acc27dbc9ee0275b978bad9848a5b38ffee5b"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.25.0/laboro-x86_64-apple-darwin.tar.xz"
+      sha256 "39e84bdd13cd83b08dc157be5a912fa9d33b57422a278f88181148afd08984cf"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.24.2/laboro-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "12a4872d45145fbc283ea2e30faaa19e5817e43941547599ae190d8a2efc402d"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.25.0/laboro-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "134b420046073d909668e2091c04f69b45ca3d0c21c3de8e22f8bc18003e5423"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/kunzaatko/laboro/releases/download/v0.24.2/laboro-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "2a578d9ef085aa03a32e54fad992840f63963975354d6aa0fb88940254895ce9"
+      url "https://github.com/kunzaatko/laboro/releases/download/v0.25.0/laboro-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "6cb3b961ee170e67f12fc6a008c19f6708915d197b2124d85320a066b9534fa2"
     end
   end
   license "MIT"
